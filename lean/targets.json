@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-031733-3A69-DubininSugawaComplexDualMeanValue",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P\\in\\mathbb{C}[t]$ have exact degree $n\\ge 2$. For every $z\\in\\mathbb{C}$ with $P'(z)\\ne 0$, there is a $w\\in\\mathbb{C}$ with $P'(w)=0$ and $w\\ne z$ such that\n\n$$\n\\frac{|P'(z)|}{n}\\le \\left|\\frac{P(z)-P(w)}{z-w}\\right|.\n$$",
+          "title": "Dubinin–Sugawa Dual Mean Value Conjecture for Complex Polynomials",
+          "value": "The conjecture gives the sharp degree-dependent lower bound for the largest critical secant modulus relative to the derivative at a regular point."
+        },
+        "zh": {
+          "statement": "设 $P\\in\\mathbb{C}[t]$ 的次数恰为 $n\\ge 2$。对每个满足 $P'(z)\\ne 0$ 的 $z\\in\\mathbb{C}$，都存在 $w\\in\\mathbb{C}$，使得 $P'(w)=0$、$w\\ne z$，且\n\n$$\n\\frac{|P'(z)|}{n}\\le \\left|\\frac{P(z)-P(w)}{z-w}\\right|.\n$$",
+          "title": "复多项式的杜比宁–菅川对偶中值猜想",
+          "value": "本题要求确定由次数决定的最优下界。该下界衡量临界点割线斜率的最大模与基点导数模之比。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vladimir Dubinin",
+          "Toshiyuki Sugawa"
+        ],
+        "locator": "Dubinin and Sugawa (2009), pp. 135–137, conjectured lower bound 1/n. Krishna, arXiv:2206.08154v1, p. 4, Conjecture 1.8 and the normalized formulation discussed in Conjecture 1.9.",
+        "path": "README.md",
+        "prior_credit": "Dubinin and Sugawa proved a weaker general lower bound, restated as Krishna’s Theorem 1.7. Krishna cites Hinkkanen, Kayumov, and Khammatova for the degree-six case. For degree two the critical secant gives equality, and the monomial t^n attains the proposed lower bound in each degree.",
+        "revision": "5cfab67cc64e0d7e75c0aef499afd4bf9fbc83c1",
+        "sha256": "11ecae2b33cf4651a81d7a317bb78b2a04e13fcdfbb7a1d03422f4739e1d9381"
+      },
+      "state": "preparing",
+      "target_digest": "e5ae548320e14d97e6ee733197ca9f7653df7f9dc69caf4c8e8e6318c66ae574"
+    }
+  }
 }
