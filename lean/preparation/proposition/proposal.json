@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P\\in\\mathbb{C}[t]$ have exact degree $n\\ge 2$.",
+      "id": "exact-complex-degree",
+      "lean_fragment": "∀ (p : Polynomial ℂ) (z : ℂ), 2 ≤ p.natDegree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $z\\in\\mathbb{C}$ with $P'(z)\\ne 0$",
+      "id": "regular-base-point",
+      "lean_fragment": "p.derivative.eval z ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a $w\\in\\mathbb{C}$ with $P'(w)=0$ and $w\\ne z$",
+      "id": "critical-witness",
+      "lean_fragment": "∃ w : ℂ, p.derivative.eval w = 0 ∧ w ≠ z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{|P'(z)|}{n}\\le \\left|\\frac{P(z)-P(w)}{z-w}\\right|.",
+      "id": "sharp-lower-bound",
+      "lean_fragment": "‖p.derivative.eval z‖ / (p.natDegree : ℝ) ≤\n        ‖(p.eval z - p.eval w) / (z - w)‖",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5cfab67cc64e0d7e75c0aef499afd4bf9fbc83c1",
+  "reading": {
+    "en": {
+      "contribution": "The source exhibits a polynomial attaining 1/d in each degree. The target asserts the corresponding lower bound by asking for a critical witness at every regular base point.",
+      "credit": "Vladimir Dubinin and Toshiyuki Sugawa, arXiv:0906.4605v1, §1 p. 2 (2009), pose L(d) = 1/d. Tuen-Wai Ng independently considered the same conjecture, as recorded by Ng and Zhang in arXiv:1609.00170v1, §1 p. 2. Krishna restates the pointwise bound in Conjecture 1.8 of arXiv:2206.08154v1.",
+      "motivation": "Dubinin and Sugawa ask how small the largest normalized secant modulus from a regular point to a critical point can be among complex polynomials of a given degree.",
+      "statement": "Let $P\\in\\mathbb{C}[t]$ have exact degree $n\\ge 2$. For every $z\\in\\mathbb{C}$ with $P'(z)\\ne 0$, there is a $w\\in\\mathbb{C}$ with $P'(w)=0$ and $w\\ne z$ such that\n\n$$\n\\frac{|P'(z)|}{n}\\le \\left|\\frac{P(z)-P(w)}{z-w}\\right|.\n$$",
+      "title": "Dubinin–Sugawa Dual Mean Value Conjecture for Complex Polynomials"
+    },
+    "zh": {
+      "contribution": "原文给出每个次数均能达到 1/d 的多项式。Lean 目标逐个正则基点要求存在满足相应下界的临界点。",
+      "credit": "弗拉基米尔·杜比宁与菅川敏幸于 2009 年在 arXiv:0906.4605v1 第 1 节第 2 页写出猜想 L(d) = 1/d。Ng 和 Zhang 在 arXiv:1609.00170v1 第 1 节第 2 页记载 Tuen-Wai Ng 独立考虑了同一猜想。Krishna 在 arXiv:2206.08154v1 的猜想 1.8 重述逐点下界。",
+      "motivation": "杜比宁与菅川询问，固定复多项式的次数时，从正则点到临界点的归一化割线斜率之模的最大值可以低到多少。",
+      "statement": "设 $P\\in\\mathbb{C}[t]$ 的次数恰为 $n\\ge 2$。对每个满足 $P'(z)\\ne 0$ 的 $z\\in\\mathbb{C}$，都存在 $w\\in\\mathbb{C}$，使得 $P'(w)=0$、$w\\ne z$，且\n\n$$\n\\frac{|P'(z)|}{n}\\le \\left|\\frac{P(z)-P(w)}{z-w}\\right|.\n$$",
+      "title": "复多项式的杜比宁–菅川对偶中值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-031733-3A69-DubininSugawaComplexDualMeanValue",
+  "review_scope": {
+    "boundary_cases": "Degree two is included. At a regular base point both divisors are nonzero. A repeated critical point counts once when forming the set used for the maximum.",
+    "correspondence": {
+      "conclusion": "There is a critical point w with secant modulus at least |P′(z)|/d. The derivative values imply w ≠ z.",
+      "correspondence": "The original work’s extremal formulation, both translations of the publication statement and the exact frozen Lean declaration express the same lower bound. A critical-point maximum exists and the original extremizer gives the reverse bound on the infimum.",
+      "definitions": "Q is the secant quotient divided by P′(z), T takes its maximum modulus over Crit(P), and L is the infimum of T over the exact degree class and regular base points.",
+      "hypotheses": "The polynomial is complex of exact degree d ≥ 2, the base point is complex, and its derivative is nonzero. Critical points may occur with multiplicity.",
+      "reviewer": "site-review-2KwiXm63zIQD8OumGIt8rbnyQo6h0RSnd1J3Fy_WOZU",
+      "scope": "The scalar bound covers all degree d ≥ 2. Krishna’s normalized formulation yields the same inequality by translating and rescaling at z. The printed pointwise equality fails for t − t³/3.",
+      "source_statement": "Dubinin and Sugawa, arXiv:0906.4605v1, §1 pp. 1–2, define Q, T and L and conjecture L(d) = 1/d. See https://arxiv.org/html/0906.4605v1#S1.p9. Krishna v1 Conjecture 1.8 gives the same inequality without the infimum."
+    },
+    "dependencies": "The equivalence uses finiteness and nonemptiness of the critical set, multiplicativity of complex modulus, and the extremizer in §1. The frozen target and the partial verification compile against the pinned Mathlib manifest.",
+    "domains": "Complex polynomial and base-point arithmetic, complex modulus and real order.",
+    "nonvacuity": "For P(t) = (t + 1)^d − 1 and z = 0 the sole critical point is −1 and T(P,0) = 1/d.",
+    "preparer": "site-publication-5cfab67cc64e0d7e75c0aef499afd4bf9fbc83c1",
+    "reviewer": "site-review-2KwiXm63zIQD8OumGIt8rbnyQo6h0RSnd1J3Fy_WOZU",
+    "source_sha256": "11ecae2b33cf4651a81d7a317bb78b2a04e13fcdfbb7a1d03422f4739e1d9381",
+    "target_digest": "e5ae548320e14d97e6ee733197ca9f7653df7f9dc69caf4c8e8e6318c66ae574"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Dubinin",
+      "Toshiyuki Sugawa"
+    ],
+    "locator": "Dubinin and Sugawa (2009), pp. 135–137, conjectured lower bound 1/n. Krishna, arXiv:2206.08154v1, p. 4, Conjecture 1.8 and the normalized formulation discussed in Conjecture 1.9.",
+    "path": "README.md",
+    "prior_credit": "Dubinin and Sugawa proved a weaker general lower bound, restated as Krishna’s Theorem 1.7. Krishna cites Hinkkanen, Kayumov, and Khammatova for the degree-six case. For degree two the critical secant gives equality, and the monomial t^n attains the proposed lower bound in each degree.",
+    "revision": "5cfab67cc64e0d7e75c0aef499afd4bf9fbc83c1",
+    "sha256": "11ecae2b33cf4651a81d7a317bb78b2a04e13fcdfbb7a1d03422f4739e1d9381"
+  },
+  "source_digest": "11ecae2b33cf4651a81d7a317bb78b2a04e13fcdfbb7a1d03422f4739e1d9381",
+  "sources": {
+    "README.md": {
+      "sha256": "11ecae2b33cf4651a81d7a317bb78b2a04e13fcdfbb7a1d03422f4739e1d9381"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The Dubinin–Sugawa dual mean value conjecture for complex polynomials.\nThe noncritical base point and critical witness are necessarily distinct. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : Polynomial ℂ) (z : ℂ), 2 ≤ p.natDegree → p.derivative.eval z ≠ 0 →\n    ∃ w : ℂ, p.derivative.eval w = 0 ∧ w ≠ z ∧\n      ‖p.derivative.eval z‖ / (p.natDegree : ℝ) ≤\n        ‖(p.eval z - p.eval w) / (z - w)‖\n",
+    "state": "preparing",
+    "target_digest": "e5ae548320e14d97e6ee733197ca9f7653df7f9dc69caf4c8e8e6318c66ae574"
+  },
+  "target_id": "proposition"
+}

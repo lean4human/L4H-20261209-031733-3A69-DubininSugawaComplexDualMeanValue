@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degree-zero and degree-one cases are outside the quantified class.",
+      "clause": "exact-complex-degree",
+      "conclusion": "The first degree matching the source is two, and every higher exact degree is represented.",
+      "definitions": "The nonzero leading coefficient in the original authors’ definition of P_d corresponds to the top term at natDegree.",
+      "dependencies": "Mathlib supplies Polynomial ℂ and Polynomial.natDegree.",
+      "hypotheses": "Exact degree at least two, with arbitrary nonzero leading coefficient and multiplicities.",
+      "nonvacuity": "Each degree d ≥ 2 has the example P(t) = t^d at z = 1.",
+      "quantifiers": "For every complex polynomial of exact degree at least two and every complex base point.",
+      "scope_and_credit": "Dubinin and Sugawa, arXiv:0906.4605v1, §1 p. 1, define the class of complex polynomials of exact degree d.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base points with derivative zero are excluded, as in the definition of Q.",
+      "clause": "regular-base-point",
+      "conclusion": "The derivative hypothesis selects the domain where the original authors define Q(P,z,w).",
+      "definitions": "The formal derivative of a complex polynomial evaluated at z is the classical derivative.",
+      "dependencies": "Mathlib supplies Polynomial.derivative and Polynomial.eval.",
+      "hypotheses": "The base point satisfies P′(z) ≠ 0.",
+      "nonvacuity": "For P(t) = t^d, z = 1 has derivative d ≠ 0.",
+      "quantifiers": "The hypothesis applies at each base point z.",
+      "scope_and_credit": "Dubinin and Sugawa, §1 p. 1, define Q on the complement of Crit(P). Krishna v1 Conjecture 1.8 repeats this hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A quadratic has a unique critical point. Repeated roots of the derivative are allowed.",
+      "clause": "critical-witness",
+      "conclusion": "The witness is critical and differs from z, so the complex secant denominator is nonzero.",
+      "definitions": "Crit(P) is the zero set of the formal derivative. It is finite and nonempty since that derivative has degree d−1 ≥ 1 over ℂ.",
+      "dependencies": "The fundamental theorem of algebra gives a critical point, and finiteness ensures attainment of the maximum in T(P,z).",
+      "hypotheses": "The base point is noncritical and the polynomial has degree at least two.",
+      "nonvacuity": "For P(t) = t^d at z = 1, the sole critical point is w = 0.",
+      "quantifiers": "For each admissible p and z, one complex w is required.",
+      "scope_and_credit": "Dubinin and Sugawa, §1 pp. 1–2, define Crit(P) and T(P,z). Finite maximum attainment justifies the existential phrasing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed and occurs for P(t) = (t + 1)^d − 1 at z = 0. For the normalized cubic t − t³/3 the maximum is 2/3.",
+      "clause": "sharp-lower-bound",
+      "conclusion": "T(P,z) ≥ 1/d for each pair is equivalent to L(d) = 1/d, using the authors’ example that attains 1/d in each degree.",
+      "definitions": "The complex norm is modulus. The source ratio |Q(P,z,w)| equals the secant modulus divided by |P′(z)|.",
+      "dependencies": "Mathlib supplies complex norms and division, division and order over ℝ, and the degree cast to ℝ.",
+      "hypotheses": "The degree and the modulus of the base-point derivative are positive, and z−w is nonzero.",
+      "nonvacuity": "The maximum can attain the sharp bound, so a witness need only satisfy a non-strict inequality.",
+      "quantifiers": "Some critical witness satisfies the bound for every admissible polynomial and base point.",
+      "scope_and_credit": "Dubinin and Sugawa, §1 p. 2, conjecture L(d) = 1/d and prove the weaker bound 1/(d·4^d). Krishna v1 Conjecture 1.8 states the pointwise bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d0a50dd6eb9fe98549587a0e43597bed1f8c5135645512b226137b8d663ddcee",
+  "repository": "lean4human/L4H-20261209-031733-3A69-DubininSugawaComplexDualMeanValue",
+  "reviewer_operation": "site-review-2KwiXm63zIQD8OumGIt8rbnyQo6h0RSnd1J3Fy_WOZU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original paper defines Q only for a regular base point and a critical witness. It then sets T to the maximum of |Q| and conjectures that its infimum L(d) over exact-degree polynomials and base points equals 1/d. The derivative has positive degree, so the maximum is taken over a nonempty finite set. The universal Lean lower bound is equivalent to L(d) ≥ 1/d. The authors’ example P(t) = (t + 1)^d − 1 at z = 0 supplies L(d) ≤ 1/d in every degree. The pointwise inequality is also explicit in Krishna v1 Conjecture 1.8. The target preserves the exact degree, regularity condition, witness domain and weak inequality in both languages. The original section asks for the extremal value and gives a sharpness example.",
+  "source_digest": "11ecae2b33cf4651a81d7a317bb78b2a04e13fcdfbb7a1d03422f4739e1d9381",
+  "target_id": "proposition"
+}
