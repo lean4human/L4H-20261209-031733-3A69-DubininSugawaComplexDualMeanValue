@@ -24,6 +24,30 @@
           "value": "本题要求确定由次数决定的最优下界。该下界衡量临界点割线斜率的最大模与基点导数模之比。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree two is included. At a regular base point both divisors are nonzero. A repeated critical point counts once when forming the set used for the maximum.",
+        "correspondence": {
+          "conclusion": "There is a critical point w with secant modulus at least |P′(z)|/d. The derivative values imply w ≠ z.",
+          "correspondence": "The original work’s extremal formulation, both translations of the publication statement and the exact frozen Lean declaration express the same lower bound. A critical-point maximum exists and the original extremizer gives the reverse bound on the infimum.",
+          "definitions": "Q is the secant quotient divided by P′(z), T takes its maximum modulus over Crit(P), and L is the infimum of T over the exact degree class and regular base points.",
+          "hypotheses": "The polynomial is complex of exact degree d ≥ 2, the base point is complex, and its derivative is nonzero. Critical points may occur with multiplicity.",
+          "reviewer": "site-review-2KwiXm63zIQD8OumGIt8rbnyQo6h0RSnd1J3Fy_WOZU",
+          "scope": "The scalar bound covers all degree d ≥ 2. Krishna’s normalized formulation yields the same inequality by translating and rescaling at z. The printed pointwise equality fails for t − t³/3.",
+          "source_statement": "Dubinin and Sugawa, arXiv:0906.4605v1, §1 pp. 1–2, define Q, T and L and conjecture L(d) = 1/d. See https://arxiv.org/html/0906.4605v1#S1.p9. Krishna v1 Conjecture 1.8 gives the same inequality without the infimum."
+        },
+        "dependencies": "The equivalence uses finiteness and nonemptiness of the critical set, multiplicativity of complex modulus, and the extremizer in §1. The frozen target and the partial verification compile against the pinned Mathlib manifest.",
+        "domains": "Complex polynomial and base-point arithmetic, complex modulus and real order.",
+        "evidence": {
+          "audit_sha256": "d427535e12ba59e06023685121ed3f4919d616b5894f2b933fed70691489c113",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d0a50dd6eb9fe98549587a0e43597bed1f8c5135645512b226137b8d663ddcee"
+        },
+        "nonvacuity": "For P(t) = (t + 1)^d − 1 and z = 0 the sole critical point is −1 and T(P,0) = 1/d.",
+        "preparer": "site-publication-5cfab67cc64e0d7e75c0aef499afd4bf9fbc83c1",
+        "reviewer": "site-review-2KwiXm63zIQD8OumGIt8rbnyQo6h0RSnd1J3Fy_WOZU",
+        "source_sha256": "11ecae2b33cf4651a81d7a317bb78b2a04e13fcdfbb7a1d03422f4739e1d9381",
+        "target_digest": "e5ae548320e14d97e6ee733197ca9f7653df7f9dc69caf4c8e8e6318c66ae574"
+      },
       "source": {
         "authors": [
           "Vladimir Dubinin",
@@ -35,7 +59,7 @@
         "revision": "5cfab67cc64e0d7e75c0aef499afd4bf9fbc83c1",
         "sha256": "11ecae2b33cf4651a81d7a317bb78b2a04e13fcdfbb7a1d03422f4739e1d9381"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e5ae548320e14d97e6ee733197ca9f7653df7f9dc69caf4c8e8e6318c66ae574"
     }
   }
